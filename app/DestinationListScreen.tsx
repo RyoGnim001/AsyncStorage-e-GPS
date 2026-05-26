@@ -13,6 +13,7 @@ import {
 
 import AsyncStorage from "@react-native-async-storage/async-storage"; //Tem que instalar no npm
 import * as Location from "expo-location"; //Tem que instalar no npm
+import { router } from "expo-router";
 
 export default function TabsIndex() {
 
@@ -168,6 +169,15 @@ export default function TabsIndex() {
     setModalVisible(false);
   };
 
+  const navigateToDetails = (selectedDestination: IDestination) => {
+    router.push({
+  pathname: "/Screens/DestinationsDetails",
+  params: {
+    destinationId: selectedDestination.id
+  }
+})
+  }
+
   return (
 
     <ThemedView style={styles.mainContainer}>
@@ -228,7 +238,7 @@ export default function TabsIndex() {
               key={destination.id}
               title={destination.name}
               subtitle={destination.description}
-              onPress={() => openEditModal(destination)}
+              onPress={() => navigateToDetails(destination)}
             />
 
           ))}
